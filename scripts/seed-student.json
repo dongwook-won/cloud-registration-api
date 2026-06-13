@@ -1,0 +1,8 @@
+{
+  "studentType": "RESIDENT",
+  "firstName": "John",
+  "lastName": "Doe",
+  "dateOfBirth": "2003-04-03",
+  "major": "CS",
+  "creditsCompleted": 60
+}

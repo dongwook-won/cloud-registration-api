@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Cloud Registration API",
+    "description": "Course registration REST API - local or AWS ECS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://cl-b7f6411677ef4bc99f63bcef14b95083.ecs.us-east-1.on.aws"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    },
+    {
+      "key": "sectionId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/actuator/health"
+      }
+    },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentType\": \"RESIDENT\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"dateOfBirth\": \"2003-04-03\",\n  \"major\": \"CS\",\n  \"creditsCompleted\": 60\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "List Students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Create Section",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"course\": \"CS100\",\n  \"period\": 1,\n  \"instructor\": \"PATEL\",\n  \"classroom\": \"HIL114\"\n}"
+        },
+        "url": "{{baseUrl}}/api/sections"
+      }
+    },
+    {
+      "name": "List Sections",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sections"
+      }
+    },
+    {
+      "name": "Enroll Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": {{studentId}}\n}"
+        },
+        "url": "{{baseUrl}}/api/sections/{{sectionId}}/enrollments"
+      }
+    },
+    {
+      "name": "Tuition Report",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/tuition"
+      }
+    }
+  ]
+}
