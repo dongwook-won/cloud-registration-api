@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: registration-db
+    environment:
+      POSTGRES_DB: registration
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - registration_pgdata:/var/lib/postgresql/data
+
+volumes:
+  registration_pgdata:
